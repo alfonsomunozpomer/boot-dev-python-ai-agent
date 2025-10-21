@@ -98,10 +98,61 @@ The agent operates within a working directory (`./calculator`) and can perform t
 
 The agent uses an iterative approach, making up to 20 function calls to complete complex tasks.
 
+## Development
+
+### Running Tests
+
+The project includes a comprehensive test suite with 47 tests covering all modules:
+
+```bash
+# Run all tests
+uv run pytest
+
+# Run tests with verbose output
+uv run pytest -v
+
+# Run tests with coverage report
+uv run pytest --cov=. --cov-report=term-missing
+
+# Run tests with HTML coverage report
+uv run pytest --cov=. --cov-report=html
+# Then open htmlcov/index.html in your browser
+```
+
+### Code Coverage
+
+Current test coverage: **66%**
+- `call_function.py`: 100%
+- `config.py`: 100%
+- Function modules: 88-93%
+- Integration logic: 37%
+
+### Linting
+
+The project uses Ruff for linting:
+
+```bash
+# Check code
+uv run ruff check .
+
+# Format code
+uv run ruff format .
+```
+
+### Continuous Integration
+
+GitHub Actions automatically runs tests and linting on all pull requests.
+
 ## Dependencies
 
 - `google-genai`: Official Google Generative AI Python client
 - `python-dotenv`: Load environment variables from .env files
+
+### Dev Dependencies
+
+- `pytest`: Testing framework
+- `pytest-cov`: Coverage reporting
+- `ruff`: Fast Python linter and formatter
 
 ## Error Handling
 
