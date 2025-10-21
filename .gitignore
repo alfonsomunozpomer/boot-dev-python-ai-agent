@@ -11,3 +11,10 @@ wheels/
 
 # Dotenv
 .env
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.cover

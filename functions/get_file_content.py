@@ -5,6 +5,20 @@ from config import MAX_CHARS
 
 
 def get_file_content(working_directory: str, file_path: str) -> str:
+    """Read and return the content of a file.
+
+    Args:
+        working_directory: The base working directory path.
+        file_path: The path to the file to read, relative to working_directory.
+
+    Returns:
+        The file content as a string (truncated to MAX_CHARS if necessary),
+        or an error message if the operation fails.
+
+    Security:
+        Prevents path traversal attacks by validating the target path is within
+        the working directory.
+    """
     destination_file_path = os.path.join(working_directory, file_path)
 
     working_directory_absolute_path = os.path.abspath(working_directory)

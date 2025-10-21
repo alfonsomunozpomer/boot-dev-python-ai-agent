@@ -1,3 +1,11 @@
+"""AI Coding Agent powered by Google Gemini.
+
+This module implements a command-line AI agent that can perform file operations
+through function calling. The agent iteratively processes user requests by calling
+appropriate functions until the task is complete or the maximum iteration limit
+is reached.
+"""
+
 import argparse
 import os
 from dotenv import load_dotenv
@@ -9,6 +17,11 @@ from config import MAX_AGENT_LOOP_COUNT
 
 
 def main() -> None:
+    """Main entry point for the AI coding agent.
+
+    Parses command-line arguments, initializes the Gemini client, and runs
+    the agent loop to process the user's prompt.
+    """
     parser = argparse.ArgumentParser(description="AI Coding Agent")
     parser.add_argument("prompt", type=str, help="The prompt for the AI agent")
     parser.add_argument("--verbose", action="store_true")
@@ -82,6 +95,18 @@ def main() -> None:
 def handle_function_calls(
     response_function_calls: list[FunctionCall], verbose: bool
 ) -> list[Content]:
+    """Process and execute a list of function calls from the AI response.
+
+    Args:
+        response_function_calls: List of function calls to execute.
+        verbose: If True, print detailed information about each function call.
+
+    Returns:
+        List of Content objects containing the function responses.
+
+    Raises:
+        Exception: If any function call fails to return a valid response.
+    """
     user_messages = []
 
     for function_call_part in response_function_calls:
@@ -102,6 +127,11 @@ def handle_function_calls(
 
 
 def print_token_usage(response) -> None:
+    """Print token usage statistics from an AI response.
+
+    Args:
+        response: The AI response object containing usage_metadata.
+    """
     print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
     print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
 

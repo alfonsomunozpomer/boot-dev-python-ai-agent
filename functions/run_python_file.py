@@ -4,7 +4,26 @@ from textwrap import dedent
 from google.genai.types import FunctionDeclaration, Schema, Type
 
 
-def run_python_file(working_directory: str, file_path, args: str = []) -> str:
+def run_python_file(
+    working_directory: str, file_path: str, args: list[str] = []
+) -> str:
+    """Execute a Python file with optional arguments.
+
+    Args:
+        working_directory: The base working directory path.
+        file_path: The path to the Python file to execute, relative to working_directory.
+        args: Optional list of command-line arguments to pass to the script.
+
+    Returns:
+        A string containing the script's stdout, stderr, and exit code information,
+        or an error message if the operation fails.
+
+    Security:
+        - Prevents path traversal attacks by validating the target path is within
+          the working directory.
+        - Only executes files with .py extension.
+        - Runs with a 30-second timeout to prevent infinite loops.
+    """
     destination_file_path = os.path.join(working_directory, file_path)
 
     working_directory_absolute_path = os.path.abspath(working_directory)

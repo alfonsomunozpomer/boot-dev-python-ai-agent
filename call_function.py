@@ -1,3 +1,10 @@
+"""Function calling infrastructure for the AI agent.
+
+This module manages the registration and execution of functions that the AI
+agent can call. It provides a mapping between function names and their
+implementations, along with schemas for the AI model.
+"""
+
 from google.genai.types import Tool, Part, Content, FunctionCall
 from functions.get_files_info import get_files_info, schema_get_files_info
 from functions.get_file_content import get_file_content, schema_get_file_content
@@ -22,6 +29,20 @@ function_dict = {
 
 
 def call_function(function_call_part: FunctionCall, verbose: bool = False) -> Content:
+    """Execute a function call from the AI agent.
+
+    Args:
+        function_call_part: The function call object containing the function name
+            and arguments.
+        verbose: If True, print detailed information about the function call.
+
+    Returns:
+        A Content object containing the function response.
+
+    Note:
+        All functions are called with a hardcoded working_directory of "./calculator"
+        for security purposes.
+    """
     if verbose:
         print(f"Calling function: {function_call_part.name}({function_call_part.args})")
     else:
