@@ -4,6 +4,20 @@ from google.genai.types import FunctionDeclaration, Schema, Type
 
 
 def get_files_info(working_directory: str, directory: str = ".") -> str:
+    """List files and directories with their information.
+
+    Args:
+        working_directory: The base working directory path.
+        directory: The directory to list, relative to working_directory. Defaults to ".".
+
+    Returns:
+        A formatted string listing files with their size and type information,
+        or an error message if the operation fails.
+
+    Security:
+        Prevents path traversal attacks by validating the target path is within
+        the working directory.
+    """
     absolute_path = os.path.abspath(os.path.join(working_directory, directory))
 
     if os.path.commonpath(
@@ -28,6 +42,14 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
 
 
 def _format_path_info(file_path: str) -> str:
+    """Format file path information for display.
+
+    Args:
+        file_path: The full path to the file or directory.
+
+    Returns:
+        A formatted string with filename, size, and directory status.
+    """
     return dedent(f"""\
                 - {os.path.basename(file_path)}: 
                 file_size={os.path.getsize(file_path)} bytes,

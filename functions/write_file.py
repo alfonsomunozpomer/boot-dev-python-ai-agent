@@ -3,7 +3,22 @@ from textwrap import dedent
 from google.genai.types import FunctionDeclaration, Schema, Type
 
 
-def write_file(working_directory: str, file_path, content: str) -> str:
+def write_file(working_directory: str, file_path: str, content: str) -> str:
+    """Write content to a file, creating directories as needed.
+
+    Args:
+        working_directory: The base working directory path.
+        file_path: The path to the file to write, relative to working_directory.
+        content: The content to write to the file.
+
+    Returns:
+        A success message with character count, or an error message if the
+        operation fails.
+
+    Security:
+        Prevents path traversal attacks by validating the target path is within
+        the working directory.
+    """
     destination_file_path = os.path.join(working_directory, file_path)
 
     working_directory_absolute_path = os.path.abspath(working_directory)
